@@ -127,5 +127,8 @@ END $$
 
 DELIMITER ;
 
+CALL sp_atualizar_status_odem(1,'DESISTÊNCIA');
+
+SELECT * FROM ordem_revisao;
 
 
