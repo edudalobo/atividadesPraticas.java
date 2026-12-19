@@ -85,19 +85,19 @@ ON o.id_veiculo = v.id_veiculo;
 
 DELIMITER $$
 
-CREATE FUNCTION fn_calcular_desconto (
-    p_valor DECIMAL(10,2),
-    p_percentual DECIMAL(5,2)
-)
-RETURNS DECIMAL(10,2)
+    CREATE FUNCTION fn_calcular_desconto (
+        p_valor DECIMAL(10,2),
+        p_percentual DECIMAL(5,2)
+    )
+    RETURNS DECIMAL(10,2)
 
-DETERMINISTIC
+    DETERMINISTIC
 
-BEGIN
+    BEGIN
 
-RETURN p_valor * p_percentual / 100;
+        RETURN p_valor * p_percentual / 100;
 
-END $$
+    END $$
 
 DELIMITER ;
 
@@ -107,18 +107,18 @@ SELECT fn_calcular_desconto(1100.50, 20) AS  valor_desconto;
 
 DELIMITER $$
 
-CREATE PROCEDURE sp_atualizar_status (
-    IN p_id_ordem INT,
-    IN p_novo_status VARCHAR(30)
-)
+    CREATE PROCEDURE sp_atualizar_status (
+        IN p_id_ordem INT,
+        IN p_novo_status VARCHAR(30)
+    )
 
-BEGIN
+    BEGIN
 
-UPDATE ordem_servico
-SET status_ordem = p_novo_status
-WHERE id_ordem = p_id_ordem;
+        UPDATE ordem_servico
+        SET status_ordem = p_novo_status
+        WHERE id_ordem = p_id_ordem;
 
-END $$
+    END $$
 
 DELIMITER ;
 

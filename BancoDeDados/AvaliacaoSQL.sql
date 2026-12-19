@@ -89,19 +89,19 @@ ON m.id_manutencao = o.id_manutencao;
 
 DELIMITER $$
 
-CREATE FUNCTION fn_com_desconto (
-  p_valor DECIMAL(10,2),
-  p_percentual DECIMAL(5,2)
-)
-RETURNS DECIMAL(10,2)
+  CREATE FUNCTION fn_com_desconto (
+    p_valor DECIMAL(10,2),
+    p_percentual DECIMAL(5,2)
+  )
+  RETURNS DECIMAL(10,2)
 
-DETERMINISTIC
+  DETERMINISTIC
 
-BEGIN
+  BEGIN
 
-RETURN p_valor - (p_valor * p_percentual / 100);
+    RETURN p_valor - (p_valor * p_percentual / 100);
 
-END $$
+  END $$
 
 DELIMITER ;
 
@@ -112,18 +112,18 @@ SELECT fn_com_desconto(90.90, 10);
 
 DELIMITER $$
 
-CREATE PROCEDURE sp_atualizar_status_odem (
-  IN p_id_ordem INT,
-  IN p_novo_status VARCHAR(30)
-)
+  CREATE PROCEDURE sp_atualizar_status_odem (
+    IN p_id_ordem INT,
+    IN p_novo_status VARCHAR(30)
+  )
 
-BEGIN
+  BEGIN
 
-UPDATE ordem_revisao 
-SET status_ordem = p_novo_status
-WHERE id_ordem = p_id_ordem;
+    UPDATE ordem_revisao 
+    SET status_ordem = p_novo_status
+    WHERE id_ordem = p_id_ordem;
 
-END $$
+  END $$
 
 DELIMITER ;
 
